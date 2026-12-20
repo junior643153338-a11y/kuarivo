@@ -1,0 +1,13 @@
+:root {
+  --ink: #050505;
+  --paper: #f6f5f2;
+  --accent: #ff5829;
+  --muted: #ababaf;
+  --line: #8886;
+  --gutter: clamp(20px, 5.4vw, 150px);
+  --space: clamp(70px, 10vw, 210px);
+  --radius: 16px;
+  --display: "Instrument Sans Variable", Arial, sans-serif;
+  --title: clamp(42px, 6vw, 130px);
+  --bar: 80px;
+}

@@ -1,0 +1,20 @@
+---
+import Layout from "../design/Layout.astro";
+import Planner from "../components/Planner";
+---
+
+<Layout
+  title="Diseñemos tu solución"
+  description="Prepará un resumen del proyecto digital de tu empresa y descargalo en PDF."
+  ><section class="light">
+    <h1>Diseñemos tu solución.</h1><Planner client:load />
+  </section></Layout
+>
+<style>
+  section {
+    padding-top: calc(var(--bar) + 54px);
+  }
+  h1 {
+    margin-bottom: 0.8em;
+  }
+</style>

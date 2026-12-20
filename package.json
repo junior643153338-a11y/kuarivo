@@ -1,0 +1,26 @@
+{
+  "name": "kuarivo",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview"
+  },
+  "type": "module",
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^4.4.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.180.0",
+    "astro": "^5.18.2",
+    "fflate": "^0.8.4",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.180.0",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

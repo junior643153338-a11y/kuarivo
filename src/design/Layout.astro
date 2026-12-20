@@ -1,0 +1,106 @@
+---
+import "@fontsource-variable/instrument-sans";
+import "./system.css";
+import { brand } from "./brand";
+import { base, nav } from "../catalog/es";
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1"
+    />
+    <title>{title} | {brand.name}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={base + brand.logo} />
+    <meta property="og:title" content={title} /><meta
+      property="og:description"
+      content={description}
+    />
+    <meta
+      property="og:image"
+      content={new URL(base + brand.social, Astro.site)}
+    />
+    <meta property="og:url" content={canonical} /><meta
+      property="og:type"
+      content="website"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <header>
+      <a class="logo" href={base}
+        ><img src={base + brand.logo} alt="" width="32" height="30" />{
+          brand.name
+        }</a
+      >
+      <nav>
+        {
+          nav
+            .slice(0, 3)
+            .map(([name, path]) => <a href={base + path}>{name}</a>)
+        }
+      </nav>
+      <a class="talk" href={base + "#contacto"}>Hablemos ↗</a>
+      <button
+        id="menu"
+        aria-label="Menú"
+        aria-expanded="false"
+        aria-controls="links"><i></i><i></i></button
+      >
+    </header>
+    <nav id="links" hidden>
+      {nav.map(([name, path]) => <a href={base + path}>{name} ↗</a>)}
+    </nav>
+    <main id="main"><slot /></main>
+    <footer>
+      <a href={base}>{brand.name} ↑</a><span>{brand.slogan}</span><span
+        >{brand.market}</span
+      >
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>("#menu")!;
+      const links = document.getElementById("links")!;
+      function toggle(show: boolean) {
+        links.hidden = !show;
+        menu.setAttribute("aria-expanded", String(show));
+      }
+      menu.onclick = () => toggle(links.hidden);
+      links.onclick = () => toggle(false);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !links.hidden) {
+          toggle(false);
+          menu.focus();
+        }
+      });
+      document.addEventListener("focusin", (e) => {
+        if (!links.contains(e.target as Node) && e.target !== menu)
+          toggle(false);
+      });
+      if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+        const observer = new IntersectionObserver((entries) =>
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.animate(
+                [
+                  { opacity: 0, transform: "translateY(36px)" },
+                  { opacity: 1, transform: "none" },
+                ],
+                { duration: 730, easing: "cubic-bezier(.21,.7,.23,1)" },
+              );
+              observer.unobserve(entry.target);
+            }
+          }),
+        );
+        document
+          .querySelectorAll("section h2, .reveal")
+          .forEach((el) => observer.observe(el));
+      }
+    </script>
+  </body>
+</html>

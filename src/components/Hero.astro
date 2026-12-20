@@ -1,0 +1,234 @@
+---
+import { base } from "../catalog/es";
+const stages = [
+  "Diseño y tecnología · Paraguay",
+  "Desarrollo web",
+  "Aplicaciones móviles",
+  "Software a medida",
+  "Inteligencia artificial",
+];
+const headlines = [
+  "Transformamos empresas a través de la tecnología",
+  "Una vitrina para cada producto",
+  "Tu equipo, en movimiento",
+  "De la orden a la entrega",
+  "Documentos que se convierten en datos",
+];
+---
+
+<div id="story">
+  <div class="screen">
+    <div class="art" aria-hidden="true">
+      <img id="poster" src={base + "orbita.webp"} fetchpriority="high" alt="" />
+      <div class="device"><img alt="" /></div>
+    </div>
+    <div class="copy">
+      {
+        stages.map((label, i) => (
+          <div class="step" hidden={i > 0}>
+            <div class="kicker">{label}</div>
+            {i === 0 ? (
+              <h1>
+                Transformamos
+                <br /> empresas a través
+                <br /> de la tecnología<span>.</span>
+              </h1>
+            ) : (
+              <p>
+                {headlines[i]}
+                <span>.</span>
+              </p>
+            )}
+          </div>
+        ))
+      }
+      <div class="actions">
+        <a class="btn primary" href="#proyectos"
+          >Explorar nuestros proyectos ↓</a
+        ><a href="#contacto" class="btn">Hablemos de tu empresa ↗</a>
+      </div>
+    </div>
+    <div class="track">
+      <a href="#servicios" id="next">↓ &nbsp; Servicios</a><div>
+        <i></i>
+      </div><button id="motion" aria-label="Pausar animación">Ⅱ</button>
+    </div>
+  </div>
+</div>
+<script>
+  import { start } from "./sequence";
+  start();
+</script>
+<style>
+  #story {
+    height: 340svh;
+    background: #000;
+  }
+  .screen {
+    height: 100svh;
+    min-height: 570px;
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: var(--bar) var(--gutter) 3vw;
+  }
+  .copy {
+    position: relative;
+    pointer-events: none;
+    width: 58%;
+  }
+  .copy a {
+    pointer-events: auto;
+  }
+  .step:not([hidden]) {
+    animation: appear 0.5s both;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  h1,
+  .step p {
+    font-size: 5.78vw;
+    letter-spacing: -0.058em;
+    font-weight: 510;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  span {
+    color: var(--accent);
+  }
+  .art {
+    position: absolute;
+    right: 0;
+    width: min(49vw, 78svh);
+    aspect-ratio: 1;
+    perspective: 1100px;
+    display: grid;
+    place-items: center;
+  }
+  #poster,
+  .art :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #poster {
+    animation: orbit 22s ease infinite alternate;
+    will-change: transform;
+  }
+  @keyframes orbit {
+    from {
+      rotate: -14deg;
+    }
+    to {
+      rotate: 22deg;
+    }
+  }
+  .device {
+    position: absolute;
+    width: 80%;
+    aspect-ratio: 1.38;
+    display: none;
+    overflow: hidden;
+    border: 5px solid #4a4947;
+    border-radius: 18px;
+  }
+  .device img {
+    height: 100%;
+  }
+  .track {
+    position: absolute;
+    bottom: 3vh;
+    inset-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 14px;
+  }
+  .track div {
+    height: 1px;
+    flex: 1;
+    background: #ffffff38;
+  }
+  .track i {
+    display: block;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0.03);
+  }
+  #motion {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 850px), (max-aspect-ratio: 1/1) {
+    .screen {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 1svh;
+      padding-block: var(--bar) 56px;
+      min-height: 665px;
+    }
+    .art {
+      position: relative;
+      right: auto;
+      width: min(85vw, 40svh);
+    }
+    .copy {
+      width: 100%;
+      text-align: center;
+    }
+    .kicker,
+    .actions {
+      justify-content: center;
+      margin: 0 auto;
+    }
+    .kicker {
+      margin-bottom: 14px;
+      font-size: 10px;
+    }
+    .actions {
+      margin-top: 20px;
+      gap: 6px;
+    }
+    .btn {
+      font-size: 14px;
+      padding: 0.6em 1em;
+      min-height: 43px;
+    }
+    h1,
+    .step p {
+      font-size: min(10.3vw, 6.5svh);
+      margin: auto;
+      max-width: 17ch;
+    }
+    .track {
+      bottom: 6px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce),
+    (max-height: 665px) and (max-width: 850px),
+    (max-height: 540px) {
+    #story {
+      height: auto;
+    }
+    .screen {
+      position: relative;
+      height: auto;
+      min-height: 100svh;
+      padding-block: calc(var(--bar) + 24px) 80px;
+    }
+    #motion {
+      display: none;
+    }
+  }
+</style>

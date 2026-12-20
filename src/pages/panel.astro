@@ -1,0 +1,97 @@
+---
+import Layout from "../design/Layout.astro";
+import Panel from "../components/Panel";
+import "../design/forms.css";
+---
+
+<Layout
+  title="Demo interactiva de gestión empresarial"
+  description="Explorá ocho módulos de software empresarial con datos ficticios."
+  ><section>
+    <div class="kicker">Demostración local · Datos ficticios</div><h1>
+      Panel empresarial.
+    </h1><Panel client:load />
+  </section></Layout
+>
+<style is:global>
+  section {
+    padding-top: calc(var(--bar) + 54px);
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    margin-top: 3rem;
+    background: #171717;
+    border-radius: var(--radius);
+  }
+  .modules,
+  .report {
+    padding: clamp(18px, 3vw, 70px);
+    min-width: 0;
+  }
+  .modules {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .modules button {
+    text-align: left;
+    padding: 0.7em;
+    border-radius: 10px;
+  }
+  .modules button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--ink);
+  }
+  .report {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+  }
+  .report h2 {
+    font-size: 2rem;
+    margin: 1.2em 0 0.4em;
+  }
+  .total {
+    font-size: 2.8rem;
+    line-height: 1.12;
+    letter-spacing: -0.06em;
+    margin-bottom: 1rem;
+  }
+  .report small {
+    display: block;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+    color: #595959;
+  }
+  .bar,
+  .bar i {
+    background: #ddd;
+    display: block;
+    border-radius: 8px;
+    height: 8px;
+  }
+  .bar i {
+    background: var(--accent);
+    transition: width 0.45s;
+  }
+  .report .row {
+    border: 0;
+    padding: 1rem 0 0.5rem;
+  }
+  @media (max-width: 850px) {
+    .panel {
+      display: block;
+    }
+    .modules {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      font-size: 14px;
+      padding: 12px;
+    }
+    .modules button {
+      padding: 10px 4px;
+      text-align: center;
+    }
+  }
+</style>

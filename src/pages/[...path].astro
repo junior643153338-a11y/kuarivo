@@ -1,0 +1,132 @@
+---
+import Layout from "../design/Layout.astro";
+import { topics, services, sectors, base } from "../catalog/es";
+import { projects } from "../catalog/projects";
+export function getStaticPaths() {
+  return [
+    ...topics.map(([path, title, i, copy]) => ({
+      params: { path },
+      props: {
+        title,
+        copy,
+        image: "area-" + i + ".webp",
+        intro: services[i][1],
+        steps: services[i][2].split(" · "),
+      },
+    })),
+    ...sectors.map(([slug, title, intro, copy, flow, i]) => ({
+      params: { path: "sectores/" + slug },
+      props: {
+        title,
+        copy,
+        image: "area-" + i + ".webp",
+        intro,
+        steps: flow.split("|"),
+        sector: title,
+      },
+    })),
+    ...projects.map((project) => ({
+      params: { path: "proyectos/" + project.slug },
+      props: {
+        title: project.title,
+        copy: project.solution,
+        image: project.cover,
+        intro: project.problem,
+        steps: project.features,
+        project,
+      },
+    })),
+  ];
+}
+const { title, copy, image, intro, steps, sector, project } = Astro.props;
+---
+
+<Layout {title} description={copy}>
+  <section>
+    <a href={base}>← Inicio</a>
+    <div class="grid">
+      <div><h1>{title}</h1><h3>{intro}</h3><p>{copy}</p></div>
+      {
+        project?.video ? (
+          <video controls poster={base + image} src={base + project.video} />
+        ) : (
+          <img src={base + image} alt="" />
+        )
+      }
+    </div>
+    <div class="kicker">
+      {
+        sector
+          ? "Ejemplo de proceso"
+          : project
+            ? "Funcionalidades"
+            : "Capacidades"
+      }
+    </div>
+    <ol>{steps.map((step: string) => <li>{step}</li>)}</ol>
+    {
+      project && (
+        <>
+          <p>{project.technology.join(" · ")}</p>
+          {project.demo && (
+            <a class="btn" href={project.demo}>
+              Abrir demostración ↗
+            </a>
+          )}
+        </>
+      )
+    }
+    <div class="actions">
+      <a
+        class="btn primary"
+        href={base +
+          "solucion/" +
+          (sector ? "?sector=" + encodeURIComponent(sector) : "")}
+        >Diseñemos tu solución ↗</a
+      ><a class="btn" href={base + "panel/"}>Probar el panel ↗</a>
+    </div>
+  </section>
+</Layout>
+<style>
+  section {
+    padding-top: calc(var(--bar) + 32px);
+  }
+  .grid {
+    margin: 3rem auto;
+    gap: 5vw;
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(38px, 5vw, 110px);
+    overflow-wrap: anywhere;
+  }
+  h3 {
+    margin: 1.5rem auto;
+    font-size: 1.6rem;
+    letter-spacing: -0.035em;
+  }
+  p {
+    color: var(--muted);
+    margin: 1em 0;
+  }
+  img,
+  video {
+    border-radius: var(--radius);
+  }
+  ol {
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  li {
+    list-style: none;
+    padding: 1em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  li:not(:last-child):after {
+    content: " →";
+    color: var(--accent);
+  }
+</style>
