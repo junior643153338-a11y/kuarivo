@@ -1,5 +1,7 @@
 ---
 import Layout from "../design/Layout.astro";
+import Reel from "../components/Reel.astro";
+import Wall from "../components/Wall.astro";
 import Hero from "../components/Hero.astro";
 import Contact from "../components/Contact";
 import { services, sectors, process, base, topics } from "../catalog/es";
@@ -10,9 +12,11 @@ import { projects } from "../catalog/projects";
   title="Diseño, software e inteligencia artificial en Paraguay"
   description="KUARIVO diseña productos digitales, aplicaciones, experiencias 3D y sistemas empresariales en Paraguay. Probá el panel y prepará tu proyecto."
 >
+  <Reel />
   <Hero />
-  <section id="servicios" class="light">
-    <div class="kicker">Servicios</div><h2>Lo que hacemos.</h2>
+  <Wall />
+  <section id="servicios">
+    <div class="kicker">Servicios</div><h2>Servicios.</h2>
     <div class="grid">
       <div id="gallery">
         {
@@ -54,7 +58,9 @@ import { projects } from "../catalog/projects";
     </div>
   </section>
   <section id="proyectos">
-    <div class="kicker">Proyectos de KUARIVO</div><h2>Probá lo que hacemos.</h2>
+    <div class="kicker">Proyectos de KUARIVO</div><h2>
+      Explorá nuestros productos.
+    </h2>
     <div class="grid">
       {
         projects.map((p) => (
@@ -86,7 +92,7 @@ import { projects } from "../catalog/projects";
       >
     </div>
   </section>
-  <section id="sectores" class="light grid">
+  <section id="sectores" class="grid">
     <div>
       <div class="kicker">Soluciones por sector</div><h2>
         Tu empresa,<br />en detalle.
@@ -119,7 +125,7 @@ import { projects } from "../catalog/projects";
       ))
     }
   </section>
-  <section id="contacto" class="light grid">
+  <section id="contacto" class="grid">
     <div>
       <div class="kicker">Contacto · Paraguay</div><h2>
         Hablemos de tu empresa.
@@ -151,6 +157,22 @@ import { projects } from "../catalog/projects";
   );
 </script>
 <style>
+  section {
+    padding-inline: var(--gutter);
+  }
+  h2 {
+    font-weight: 500;
+    font-size: clamp(42px, 5.6vw, 130px);
+  }
+  #proyectos {
+    background: #101113;
+  }
+  #contacto {
+    background: #141416;
+  }
+  #proceso {
+    border-top: 1px solid var(--line);
+  }
   #gallery {
     position: sticky;
     top: 100px;
@@ -239,6 +261,22 @@ import { projects } from "../catalog/projects";
     row-gap: 0;
   }
   @media (max-width: 800px) {
+    section {
+      padding-inline: var(--gutter);
+    }
+    h2 {
+      font-weight: 500;
+      font-size: clamp(42px, 5.6vw, 130px);
+    }
+    #proyectos {
+      background: #101113;
+    }
+    #contacto {
+      background: #141416;
+    }
+    #proceso {
+      border-top: 1px solid var(--line);
+    }
     #gallery {
       display: none;
     }

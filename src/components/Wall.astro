@@ -1,0 +1,100 @@
+---
+import { base } from "../catalog/es";
+---
+
+<div class="wall">
+  <div class="collage" aria-hidden="true">
+    {
+      [
+        ["area-0", "reel/1", "area-5"],
+        ["reel/2", "area-4", "area-3"],
+        ["area-1", "reel/3", "area-2"],
+      ].map((col) => (
+        <div>
+          {col.map((photo) => (
+            <img loading="lazy" src={base + photo + ".webp"} alt="" />
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <div class="statement">
+    <p>
+      Diseñamos desde Paraguay para quienes trabajan, compran y deciden detrás
+      de cada pantalla.
+    </p><small>Estudios visuales conceptuales</small>
+  </div>
+</div>
+<style>
+  .wall {
+    position: relative;
+    isolation: isolate;
+    height: 122svh;
+    overflow: clip;
+  }
+  .collage {
+    position: absolute;
+    inset: -30% -8%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1vw;
+    z-index: -1;
+    opacity: 0.6;
+  }
+  .collage div {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1vw;
+    min-height: 0;
+  }
+  .collage img {
+    height: 100%;
+    min-height: 0;
+    border-radius: 12px;
+  }
+  .statement {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    background: radial-gradient(ellipse, #000c, #0003);
+    padding: var(--gutter);
+  }
+  .statement p {
+    font-size: clamp(32px, 4vw, 98px);
+    letter-spacing: -0.055em;
+    line-height: 1.06;
+    max-width: 23ch;
+    text-wrap: balance;
+  }
+  small {
+    font-size: 13px;
+    margin-top: 2rem;
+    color: #ddd;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .wall {
+        view-timeline-name: --wall;
+      }
+      .collage div {
+        animation: move linear both;
+        animation-timeline: --wall;
+      }
+      .collage div:nth-child(2) {
+        animation-direction: reverse;
+      }
+      @keyframes move {
+        from {
+          transform: translateY(-15%);
+        }
+        to {
+          transform: translateY(15%);
+        }
+      }
+    }
+  }
+</style>

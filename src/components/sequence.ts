@@ -19,13 +19,15 @@ export function start() {
     frame = 0;
   function update(time: number) {
     frame = 0;
-    if (document.hidden || scrollY > story.offsetHeight) return;
+    const offset = -story.getBoundingClientRect().top;
+    if (document.hidden || offset > story.offsetHeight || offset < -innerHeight)
+      return;
     const stationary = getComputedStyle(motion).display === "none";
     const progress = stationary
       ? 0
       : Math.min(
           4,
-          (4 * scrollY) /
+          (4 * Math.max(0, offset)) /
             Math.max(
               1,
               story.offsetHeight - story.firstElementChild!.clientHeight,
@@ -57,7 +59,8 @@ export function start() {
       "rotateY(" + (x * 14 - 12) + "deg) rotateX(" + y * 12 + "deg)";
     art.querySelector("canvas")?.toggleAttribute("hidden", stationary);
     if (!stationary) draw?.(progress, x, y, clock / 1000);
-    if (!paused && !stationary && draw) frame = requestAnimationFrame(update);
+    if (!paused && !stationary && draw && offset > -innerHeight * 0.9)
+      frame = requestAnimationFrame(update);
   }
   function refresh() {
     if (!frame) frame = requestAnimationFrame(update);
